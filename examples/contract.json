@@ -1,0 +1,6 @@
+{
+  "required_literals": ["1 hour", "4 hours", "target, not a verified outcome"],
+  "forbidden_literals": ["[SOURCE NEEDED]"],
+  "min_words": 12,
+  "max_words": 60
+}
