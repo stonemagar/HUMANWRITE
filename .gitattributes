@@ -1,0 +1,2 @@
+# Preserve the protocol's exact pinned SHA-256 across Windows, macOS and Linux.
+HUMANWRITE.md text eol=lf

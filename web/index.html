@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>HUMANWRITE Local — Writing workspace</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark" aria-hidden="true">H</span><div><strong>HUMANWRITE</strong><span class="brand-local">Local</span></div></div>
+  <div class="top-meta"><span class="version">5.0 Public Beta</span><span class="connection" id="connection" role="status"><span class="dot"></span><span id="connection-text">Connecting to Ollama…</span></span></div>
+</header>
+<main class="workspace">
+  <div class="intro">
+    <div><h1>Writing workspace</h1><p>Refine your own writing while keeping its meaning, evidence and voice.</p></div>
+    <button type="button" class="quiet" id="sample">Try a sample</button>
+  </div>
+  <div class="layout">
+    <aside class="settings">
+      <div class="panel-title"><h2>Editing settings</h2><span class="settings-icon" aria-hidden="true">⚙</span></div>
+      <label for="model">Local model</label>
+      <div class="model-row"><select id="model" aria-label="Local model" disabled><option value="">Checking Ollama…</option></select><button type="button" class="icon-button" id="refresh" aria-label="Refresh installed models" title="Refresh installed models">↻</button></div>
+      <p class="hint" id="model-help">Choose a downloaded text model.</p>
+      <label for="mode">Writing mode</label>
+      <select id="mode">
+        <option value="GENERAL">General</option>
+        <option value="ACADEMIC">Academic</option>
+        <option value="RESEARCH">Research</option>
+        <option value="PROFESSIONAL">Professional</option>
+        <option value="SCRIPT">Script</option>
+        <option value="AUDIT">Audit only</option>
+      </select>
+      <label for="scope">Editing scope</label>
+      <select id="scope">
+        <option value="light">Light copyedit</option>
+        <option value="natural">Natural expression</option>
+        <option value="structure">Clarity and structure</option>
+      </select>
+      <p class="hint" id="scope-help">Minimum necessary edits. Retain suitable phrasing.</p>
+      <label for="context">Context window</label>
+      <select id="context">
+        <option value="32768">32,768 tokens</option>
+        <option value="65536">65,536 tokens</option>
+      </select>
+      <p class="hint">The full protocol needs a large context. More context uses more memory.</p>
+      <div class="local-info">
+        <span class="local-symbol" aria-hidden="true">◉</span>
+        <div><strong>Local by design</strong><p>No API key or app data storage. Disable Ollama cloud features before use.</p></div>
+      </div>
+      <details class="setup" id="setup"><summary>Ollama setup</summary>
+        <p>Install and open <a href="https://ollama.com/download" target="_blank" rel="noreferrer">Ollama</a>. Enable local-only mode in its configuration, restart, and download a text model:</p>
+        <code>ollama pull llama3.2:3b</code>
+        <p>Refresh the model list. For strict local-only operation, follow the <a href="https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features" target="_blank" rel="noreferrer">cloud-disable instructions</a>.</p>
+      </details>
+      <label class="confirm"><input type="checkbox" id="local-confirm"><span>I disabled Ollama cloud features and am using a local model.</span></label>
+    </aside>
+    <section class="work" aria-label="Text editor">
+      <div class="editors">
+        <section class="editor-card">
+          <div class="editor-heading"><div><h2>Original draft</h2><span class="subheading">Your text</span></div><button type="button" class="quiet small" id="clear">Clear</button></div>
+          <textarea id="original" aria-label="Original draft" maxlength="18000" spellcheck="true" placeholder="Paste or type the draft you want to improve…"></textarea>
+          <div class="editor-footer"><span id="original-count">0 words · 0 characters</span><span>18,000 char limit</span></div>
+        </section>
+        <section class="editor-card result-card">
+          <div class="editor-heading"><div><h2 id="output-heading">Refined draft</h2><span class="subheading" id="output-subheading">Model output</span></div><div class="button-group"><button type="button" class="quiet small" id="copy" disabled>Copy</button><button type="button" class="quiet small" id="download" disabled>Save .txt</button></div></div>
+          <div class="result-area">
+            <div class="empty" id="empty"><div class="empty-icon" aria-hidden="true">✎</div><strong>Your result will appear here</strong><p>Review the draft and note before using the result.</p></div>
+            <textarea id="result" aria-label="Refined draft" readonly hidden></textarea>
+          </div>
+          <div class="editor-footer"><span id="result-count">0 words</span><span id="result-status">No result</span></div>
+        </section>
+      </div>
+      <details class="context-panel" id="context-panel">
+        <summary><span>Sources and editing instructions</span><span class="optional">Optional</span></summary>
+        <div class="context-body">
+          <label for="sources">Supporting source excerpts</label>
+          <textarea id="sources" maxlength="18000" placeholder="Paste the relevant source passages, references or evidence. The app does not fetch web sources."></textarea>
+          <label for="instructions">Your editing constraints</label>
+          <textarea id="instructions" maxlength="2000" placeholder="E.g. preserve quotations exactly, British English, edit only the second paragraph."></textarea>
+        </div>
+      </details>
+      <div class="action-bar">
+        <div id="feedback" role="status" aria-live="polite">Connect to Ollama to begin.</div>
+        <button type="button" class="primary" id="run" disabled><span id="run-label">Refine draft</span><span aria-hidden="true" id="arrow">→</span></button>
+      </div>
+      <section class="notes-card" aria-label="Editorial note">
+        <div class="notes-heading"><h2>Editorial note</h2><span id="note-badge" class="version" hidden>Model self-review</span></div>
+        <p id="note" class="note-text muted">Material edits, evidence limitations and audit findings will appear here separately.</p>
+        <div id="warnings" class="warnings" hidden></div>
+      </section>
+    </section>
+  </div>
+  <footer><span>HUMANWRITE Local 0.1.0 · Protocol 5.0.0-beta.1</span><span>Experimental editing support · Verify claims and disclose assistance where required.</span></footer>
+</main>
+</body>
+</html>

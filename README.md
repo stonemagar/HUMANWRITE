@@ -4,7 +4,23 @@ HUMANWRITE is an experimental, prompt-based writing and editing protocol for imp
 
 **Release status: 5.0.0-beta.1. Not a stable release.** The preceding RC2 failed the unconditional release criteria. Two targeted safeguards were added in this public adaptation; they have not received fresh independent comparative validation.
 
-## Quick start (no installation required)
+## Local web app — Ollama (new)
+
+Run the HUMANWRITE writing workspace on your own computer with a downloaded local model. No API key or paid hosted AI service is needed. The app offers side-by-side editing, six modes, editing scope, optional source context, separate model-generated notes, and copy/save controls. It does not store drafts or provide detector scores.
+
+**Start here:** [Local app setup for Windows, macOS and Linux](docs/LOCAL_APP.md).
+
+After installing Python and Ollama, disabling Ollama cloud functions, downloading a local model, and downloading/extracting this repository, open a terminal in the project folder:
+
+```bash
+python app.py
+```
+
+(On Windows, `py app.py` also works; on macOS/Linux, use `python3 app.py` if needed.) Open **http://127.0.0.1:8765** in your browser. Select a downloaded local model and confirm local-only mode before editing.
+
+App version: **0.1.0 experimental**. The exact 5.0.0-beta.1 protocol is hash-checked and sent in full. The local app requires a capable model and enough memory for a large context. The included test suite uses a fake Ollama service; real local model inference and writing quality have not yet been independently validated.
+
+## Prompt-only quick start (no installation required)
 
 1. Open [HUMANWRITE.md](HUMANWRITE.md), copy its complete contents or upload the file to your preferred AI assistant as context.
 2. In the same conversation, provide your own text, intended audience, source material and permitted scope. For example:
@@ -32,7 +48,7 @@ HUMANWRITE is an experimental, prompt-based writing and editing protocol for imp
 | SCRIPT | Spoken presentations, speeches and dialogue |
 | AUDIT | Diagnose issues and suggest corrections without rewriting |
 
-The `/HUMANWRITE` shorthand works only when the model has the complete protocol in context. It does not install a feature in ChatGPT or another assistant. This repository does not host an AI model or a web app; users need access to an AI assistant for rewriting.
+The `/HUMANWRITE` shorthand works only when the model has the complete protocol in context. It does not install a feature in ChatGPT or another assistant. For prompt-only use, users need access to an AI assistant for rewriting. For the included local web app, users need Ollama and a compatible downloaded model; no model weights or hosted inference service are included.
 
 ## Optional local validator
 

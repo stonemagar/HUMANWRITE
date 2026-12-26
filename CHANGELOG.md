@@ -1,5 +1,13 @@
 # Changelog
 
+## HUMANWRITE Local app 0.1.0 — 2026-12-26
+
+- Adds a loopback-only local browser workspace powered by Ollama, with no API key or runtime Python packages.
+- Includes model selection, six modes, editing scope, source excerpts, separated model notes and copy/save actions.
+- Pins the existing Public Beta protocol by SHA-256; no protocol changes.
+- Filters remote/cloud models, requires user confirmation of disabled Ollama cloud features and rejects invalid or truncated responses.
+- Adds mock-service integration tests and beginner setup instructions. Actual Ollama model inference and visual browser validation remain pending.
+
 ## 5.0.0-beta.1 — 2026-12-26
 
 - First public experimental adaptation of HUMANWRITE 5.0 RC2.
